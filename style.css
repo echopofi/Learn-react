@@ -1,0 +1,12 @@
+.text {
+    color: red
+}
+.flex {
+    display: flex;
+    gap: 20px;
+}
+.blue {
+    color: blue;
+    border: 2px solid aqua;
+    padding: 10px
+}

@@ -1,0 +1,46 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+        <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+        <script>
+            function ProfileCard(){
+                return React.createElement(
+                    'div',
+                     null, 
+                    React.createElement('h1', null, "Jill"),
+                    React.createElement('h3', null, 'Frontend  Dev'),
+                    React.createElement('p', null, 'hi, i am a frontend enthusiast'), 
+                    )
+            }
+            function Skills(){
+                return React.createElement(
+                    'ul',
+                    null,
+                    React.createElement('li', null, 'react'),
+                    React.createElement('li', null, 'python'),
+                    React.createElement('li', null, 'javascript')
+                )
+            }
+
+            function App() {
+                return React.createElement(
+                    React.Fragment,
+                    null,
+                    React.createElement(ProfileCard),
+                    React.createElement(Skills)
+                )
+            }
+            const root = ReactDOM.createRoot(document.getElementById('root'))
+            root.render(React.createElement(App))
+        </script>
+
+    </body>
+</html>

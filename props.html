@@ -1,0 +1,38 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        function ProfileCard(props){
+            return <div className="text">
+                    <h1>{props.name}</h1>
+                    <h3>{props.role}</h3>
+                    <p>{props.bio}</p>
+                </div>
+        }
+
+        function App(){
+            return <>
+                <ProfileCard name="Joy" role="QA"  bio="Quality Assurance"/>
+                <ProfileCard name="Paul" role="DJ" bio="disc jokey "  />
+            </>
+
+            
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'))
+        root.render(<App />)
+        
+    </script>
+    
+</body>
+</html>

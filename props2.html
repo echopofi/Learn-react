@@ -1,0 +1,87 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    
+    <script type="text/babel">
+        const people = [
+            { id: 1, name: "Aaron", role: "Dev", bio: "Full stack" },
+            { id: 2, name: "Paul", role: "DJ", bio: "Disc jockey" },
+            { id: 3, name: "Joy", role: "QA", bio: "Quality assurance" },
+            { id: 4, name: "Boss", role: "Dev", bio: "Front-end" },
+            { id: 5, name: "Fish", role: "QA", bio: "Quality assurance" }
+        ];
+    
+        function ProfileCards({ name="unassigned", role = "unassigned", bio="unassigned", className="blue" }){
+            return <div className={className}>
+                    <h1>{name}</h1>
+                    <h2>{role}</h2>
+                    <p>{bio}</p>
+                </div>
+                
+        }
+
+        
+
+        function App(){
+           return (
+            <>
+                {people.map((person) => (
+                    <ProfileCards key={person.id} name={person.name} role={person.role} bio={person.bio}/>                    
+                ))}
+            </>
+           )
+        }
+
+        function App2(){
+            return (<>
+                {people.filter((person) => person.role === "Dev")
+                .map((person) => (
+                    <ProfileCards key={person.id} name={person.name} role={person.role} bio={person.bio}  />
+                ))}      
+            </>) 
+        }
+
+        function Finder(){
+            const finder = people.find((person) => person.role === "QA")
+            //console.log(finder)
+            return (    
+            <>        
+              <ProfileCards 
+              key={finder.id}
+              name={finder.name}
+              role={finder.role}
+              bio={finder.bio}
+              />
+                              
+            </>)
+
+        }
+
+        function Reducer(){
+            const roleCount = people.reduce((acc, init) => {
+                acc = (acc + init.name + ",")  
+
+                return acc
+            }, "")
+            // console.log(roleCount)
+            return <p>{roleCount}</p>
+        }
+        
+        
+
+        const root = ReactDOM.createRoot(document.getElementById('root'))
+        root.render(<Reducer />)
+    </script>
+    
+</body>
+</html>
